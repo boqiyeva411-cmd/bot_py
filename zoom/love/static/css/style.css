@@ -1,0 +1,37 @@
+:root{--rose:#f1a8c0;--light:#f9eaf0;--muted:#c2a9bc;--gold:#d5b58d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#100711;color:var(--light);font-family:Manrope,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:-15%;z-index:-4;background:radial-gradient(ellipse at 50% 45%,#58223e 0,#2a1027 36%,#100711 70%);animation:breath 10s ease-in-out infinite alternate}
+.vignette{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#08040844,#10071122 40%,#080408aa)}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stage{position:relative;z-index:2;width:min(100%,1000px);min-height:100svh;margin:auto;padding:28px 38px;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.22em;color:#cda8bd}
+.brand{font:25px 'Cormorant Garamond';color:#f2c6d6}.brand i{font-size:10px;color:#c97b9b}
+#counter{font-size:10px}#counter b{color:#725268;margin:0 6px}
+.progress{height:1px;background:#ffffff15;margin-top:15px;overflow:hidden}.progress span{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,#9c4c76,#f4c5d7);transition:width 1s}
+.scene{position:relative;flex:1;min-height:590px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;animation:sceneIn 1.1s cubic-bezier(.2,.7,.2,1)}
+.scene-glow{position:absolute;width:min(500px,80vw);height:300px;top:28%;background:#e55c9b12;filter:blur(70px);border-radius:50%;z-index:-1}
+.flower{height:125px;width:125px;position:relative;display:grid;place-items:center;margin-bottom:18px}
+.flower:before,.flower:after{content:"";position:absolute;border:1px solid #efb1cb25;border-radius:50%;inset:0;animation:rotate 22s linear infinite}
+.flower:after{inset:13px;border-style:dashed;animation-direction:reverse}
+.flower span{font-size:62px;filter:drop-shadow(0 0 25px #f69dc855);animation:float 4s ease-in-out infinite}
+.eyebrow{font-size:9px;letter-spacing:.34em;color:#d59ab6;font-weight:600;margin:7px 0 24px}
+h1{font:400 clamp(45px,7.5vw,82px)/.92 'Cormorant Garamond',serif;letter-spacing:-.045em;margin:0;max-width:850px;text-shadow:0 3px 35px #16071166}
+h1 em{color:var(--rose);font-style:italic}
+.separator{display:flex;align-items:center;gap:14px;color:#c88aa9;font-size:12px;margin:27px 0 17px}
+.separator span{height:1px;width:32px;background:#c88aa966}
+#storyText{font:clamp(17px,2.2vw,22px)/1.65 'Cormorant Garamond',serif;color:#d9c4d1;max-width:630px;margin:0 auto;white-space:pre-line}
+.next-btn{margin-top:36px;padding:16px 22px;border:1px solid #e5a8c35c;background:linear-gradient(110deg,#612b4c99,#2c142a99);color:#f9eaf0;display:flex;align-items:center;justify-content:space-between;gap:35px;min-width:250px;cursor:pointer;font:500 10px Manrope;letter-spacing:.09em;transition:.35s;backdrop-filter:blur(12px)}
+.next-btn:hover{transform:translateY(-3px);border-color:#f0bfd3;box-shadow:0 15px 50px #e75b9c20}
+.next-btn b{font-size:17px;color:#e9a7c1;font-weight:400}
+.micro{font-size:8px;letter-spacing:.25em;color:#7e5c76;margin-top:25px}
+.bottom-note{text-align:center;font-size:8px;letter-spacing:.24em;color:#76566f;padding:12px 0 4px}.bottom-note span{color:#c98aa9;margin:0 9px}
+.transition{position:fixed;inset:0;background:#170817;z-index:10;pointer-events:none;opacity:0;transition:opacity .4s}
+.transition.active{opacity:1}
+@keyframes breath{to{transform:scale(1.08);filter:hue-rotate(-8deg)}}
+@keyframes sceneIn{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-11px) rotate(5deg)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:600px){.stage{padding:20px 19px}.scene{min-height:calc(100svh - 110px);padding:20px 5px}.flower{height:100px;width:100px}.flower span{font-size:53px}.eyebrow{font-size:8px;letter-spacing:.24em;margin-bottom:20px}h1{font-size:clamp(43px,12vw,62px)}#storyText{font-size:19px}.next-btn{margin-top:28px;min-width:235px}.micro{font-size:7px}.bottom-note{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
